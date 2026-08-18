@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+
+# macOS
+.DS_Store
+
+# 本工具的临时文件和人工验收目录
+*.tmp.pdf
+.pdf-tool-*
+.manual-check/
