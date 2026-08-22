@@ -135,6 +135,20 @@ class InputValidationTests(unittest.TestCase):
                 with self.assertRaises(PdfToolError):
                     load_reader(invalid_path)
 
+    def test_load_reader_accepts_encrypted_document_with_empty_user_password(self) -> None:
+        input_path = self.root / "empty-password.pdf"
+        writer = PdfWriter()
+        writer.add_blank_page(width=100, height=100)
+        writer.encrypt(user_password="", owner_password="owner-secret")
+        writer.write(input_path)
+        writer.close()
+
+        reader = load_reader(input_path)
+        try:
+            self.assertEqual(len(reader.pages), 1)
+        finally:
+            close_reader(reader)
+
     def test_load_reader_returns_non_encrypted_document(self) -> None:
         input_path = self.root / "sample.pdf"
         create_pdf(input_path, ["A", "B"])

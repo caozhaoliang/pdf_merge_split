@@ -11,7 +11,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
-from pypdf import PdfReader, PdfWriter
+from pypdf import PasswordType, PdfReader, PdfWriter
 from pypdf.errors import PdfReadError
 
 DEFAULT_MAX_SIZE = 100 * 1024 * 1024
@@ -139,9 +139,9 @@ def load_reader(path: Path) -> PdfReader:
     """
     try:
         reader = PdfReader(str(path), strict=False)
-        if reader.is_encrypted:
+        if reader.is_encrypted and reader.decrypt("") == PasswordType.NOT_DECRYPTED:
             close_reader(reader)
-            raise PdfToolError(f"暂不支持加密 PDF：{path}")
+            raise PdfToolError(f"PDF 需要密码，暂不支持：{path}")
         if len(reader.pages) == 0:
             close_reader(reader)
             raise PdfToolError(f"PDF 不包含任何页面：{path}")
